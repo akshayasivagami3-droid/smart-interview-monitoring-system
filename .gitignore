@@ -1,0 +1,4 @@
+*.jpg
+*.png
+activity_log.txt
+__pycache__/
