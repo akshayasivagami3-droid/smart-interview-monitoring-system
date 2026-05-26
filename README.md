@@ -5,6 +5,7 @@ AI-based smart interview proctoring system developed using Python, OpenCV, Tkint
 This project is designed to monitor candidates during online interviews and detect suspicious activities in real-time using webcam-based face detection and behavioral tracking.
 
 Features Included
+
 ✅ Real-Time Face Detection
 Detects candidate face using OpenCV Haar Cascade.
 Displays live monitoring through webcam.
