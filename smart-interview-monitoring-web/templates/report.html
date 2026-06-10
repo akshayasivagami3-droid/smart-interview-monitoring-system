@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Monitoring Report</title>
+</head>
+
+<body>
+
+    <h1>Monitoring Report</h1>
+    <h3>Candidate Name : {{ candidate_name }}</h3>
+
+<h3>Session Start Time : {{ session_start_time }}</h3>
+
+<h3>Session End Time : {{ session_end_time }}</h3>
+    
+
+    <h3>Total Suspicious Activities:
+        {{ suspicious_count }}
+    </h3>
+    <h3>Security Score : {{ security_score }}/100</h3>
+
+    <h3>Total Log Entries:
+        {{ total_logs }}
+    </h3>
+
+    <h3>Total Screenshots:
+        {{ screenshot_count }}
+    </h3>
+
+    <a href="/">
+        <button>Back To Dashboard</button>
+    </a>
+    <a href="/download_report">
+    <button>Download PDF Report</button>
+</a>
+
+</body>
+
+</html>

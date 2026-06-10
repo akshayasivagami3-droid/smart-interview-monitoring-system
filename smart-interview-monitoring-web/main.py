@@ -1,4 +1,5 @@
 import cv2
+print("MAIN.PY STARTED")
 import time
 import winsound
 import tkinter as tk
@@ -6,6 +7,7 @@ import tkinter as tk
 # -----------------------------
 # CREATE DASHBOARD WINDOW
 # -----------------------------
+
 root = tk.Tk()
 root.title("Interview Monitoring Dashboard")
 root.geometry("500x300")
@@ -46,6 +48,9 @@ face_cascade = cv2.CascadeClassifier(
 # OPEN CAMERA
 # -----------------------------
 cap = cv2.VideoCapture(0)
+print("Camera object created")
+if not cap.isOpened():
+    print("Camera NOT OPENED")
 
 # -----------------------------
 # VARIABLES
@@ -58,7 +63,7 @@ alert_given = False
 # CREATE LOG FILE
 # -----------------------------
 log_file = open("activity_log.txt", "a")
-
+print("LOG FILE OPENED")
 while True:
 
     ret, frame = cap.read()
@@ -88,6 +93,8 @@ while True:
     if len(faces) == 0:
 
         text = "NO FACE DETECTED"
+        with open("data.txt", "w") as f:
+            f.write(text)
         color = (0, 0, 255)
 
     # -----------------------------
@@ -96,6 +103,8 @@ while True:
     elif len(faces) > 1:
 
         text = "CHEATING ALERT: MULTIPLE FACES"
+        with open("data.txt", "w") as f:
+            f.write(text)
         color = (0, 0, 255)
 
         # SOUND ALERT
@@ -158,9 +167,13 @@ while True:
                     text = "SUSPICIOUS ACTIVITY DETECTED"
                     if not alert_given:
                           suspicious_count += 1
+                          print("SUSPICIOUS COUNT =", suspicious_count)
                           alert_given = True
+                          with open("count.txt", "w") as f:
+                              f.write(str(suspicious_count))
                     color = (0, 0, 255)
-                   
+                    with open("data.txt", "w") as f:
+                        f.write(text)
                     # SOUND ALERT
                     winsound.Beep(1500, 700)
 
@@ -182,12 +195,15 @@ while True:
                             f"{log_time} - Looking Away Detected\n"
                         )
                         log_file.flush()
+                        print("LOG WRITTEN")
 
                         last_screenshot_time = current_time
 
                 else:
 
                     text = "LOOKING AWAY"
+                    with open("data.txt", "w") as f:
+                        f.write(text)
                     color = (0, 255, 255)
 
             else:
@@ -196,6 +212,8 @@ while True:
                 alert_given = False
 
                 text = "CANDIDATE OK"
+                with open("data.txt", "w") as f:
+                    f.write(text)
                 color = (0, 255, 0)
 
     # -----------------------------
@@ -251,6 +269,11 @@ while True:
 # -----------------------------
 # RELEASE CAMERA
 # -----------------------------
+with open("data.txt", "w") as f:
+    f.write("MONITORING STOPPED")
+with open("count.txt", "w") as f:
+    f.write("0")
+    
 cap.release()
 
 # CLOSE WINDOWS

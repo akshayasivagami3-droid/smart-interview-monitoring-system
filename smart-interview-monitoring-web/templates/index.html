@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Interview Monitoring System</title>
+    <meta http-equiv="refresh" content="10">
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            text-align:center;
+            padding:40px;
+        }
+
+        .card{
+            background:white;
+            width:70%;
+            margin:auto;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 0 10px gray;
+        }
+
+        h1{
+            color:#37aaf7;
+        }
+
+        .status{
+            font-size:22px;
+            color:green;
+            margin:20px;
+        }
+
+        .count{
+            font-size:20px;
+            color:red;
+        }
+
+        button{
+            padding:12px 25px;
+            font-size:18px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        ul{
+            text-align:left;
+            width:50%;
+            margin:auto;
+        }
+        .logs{
+    margin-top:20px;
+    padding:10px;
+    border:1px solid #ccc;
+    height:200px;
+    overflow-y:auto;
+    text-align:left;
+}
+.gallery{
+    margin-top:20px;
+}
+
+.gallery img{
+    margin:10px;
+    border:1px solid #ccc;
+}
+.dark .card{
+    background:#222;
+    color:white;
+}
+
+.dark .status{
+    color:white;
+}
+
+.dark .count{
+    color:white;
+}
+
+.dark .gallery{
+    color:white;
+}
+    </style>
+
+</head>
+
+<body class="{{ theme }}">
+
+<div class="card">
+
+    <h1>🎯 Smart Interview Monitoring System</h1>
+
+    <p>AI Based Interview Monitoring Dashboard</p>
+    <form action="/set_name" method="post">
+    <input type="text"
+           name="candidate_name"
+           placeholder="Enter Candidate Name"
+           required>
+
+    <button type="submit">
+        Save Name
+    </button>
+</form>
+<br>
+
+    <a href="/start"><button>Start Monitoring</button>
+    </a>
+
+    <div class="status">
+        Status : {{ status }}
+    </div>
+
+    <div class="count">
+        Suspicious Count : {{ suspicious_count }}
+    </div>
+    <div class="logs">
+    <h3>Activity Logs</h3>
+
+    {% for log in logs %}
+        <p>{{ log }}</p>
+    {% endfor %}
+</div>
+<div class="gallery">
+    <h3>Captured Evidence</h3>
+
+    {% for image in images %}
+        <img src="/images/{{ image }}" width="200">
+    {% endfor %}
+</div>
+<hr>
+
+<h3>Interview History</h3>
+
+{% for item in history %}
+<p>{{ item }}</p>
+{% endfor %}
+    <hr>
+
+    <h2>Features</h2>
+
+    <ul>
+        <li>Face Detection</li>
+        <li>Multiple Face Detection</li>
+        <li>Looking Away Detection</li>
+        <li>Suspicious Activity Counter</li>
+        <li>Screenshot Capture</li>
+        <li>Activity Logs</li>
+    </ul>
+    <br>
+<a href="/stop"><button> Stop Monitoring</button>
+    </a>
+<a href="/darkmode">
+    <button>Dark Mode</button>
+</a>
+
+<a href="/clear_logs">
+    <button>Clear Logs</button>
+</a>    
+    <a href="/report ">
+    <button>Generate Report</button>
+</a>
+</div>
+
+</body>
+</html>
